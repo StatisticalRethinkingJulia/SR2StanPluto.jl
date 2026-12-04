@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v0.19.38
+# v1.1.0
 
 using Markdown
 using InteractiveUtils
@@ -8,7 +8,7 @@ using InteractiveUtils
 using Pkg
 
 # ╔═╡ 47eb0509-fd58-45c9-9d39-ada8d37bb76a
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ 4ade84b6-fc0b-11ea-06ff-9517579c812c
 begin
@@ -268,7 +268,7 @@ end;
 let
 	f = Figure(;size=  default_figure_resolution)
 	ax = Axis(f[1, 1]; xlabel="year", ylabel="doy", title="Cherry blossom")
-	Makie.scatter!(df.year, df.doy, leg=false)
+	Makie.scatter!(df.year, df.doy)
 	f
 end
 

@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v0.19.35
+# v1.1.0
 
 using Markdown
 using InteractiveUtils
@@ -8,7 +8,7 @@ using InteractiveUtils
 using Pkg
 
 # ╔═╡ 76b6ce64-9f9b-48fa-8ef4-8ee1a0723bf0
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ d65dd2b2-fc58-11ea-2300-4db47ec9a789
 begin
@@ -120,9 +120,8 @@ let
 		f = Figure(;size=default_figure_resolution)
 		ax = Axis(f[1, 1]; xlabel="newsworthiness", ylabel="trustworthiness",
 			title="Science distortion (selection distortion)")
-		sel = scatter!(selected_df[:, :nw], selected_df[:, :tw], color=:blue, lab="selected")
-		uns = scatter!(unselected_df[:, :nw], unselected_df[:, :tw], color=:lightgrey, 
-			lab="unselected")
+		sel = scatter!(selected_df[:, :nw], selected_df[:, :tw], color=:blue)
+		uns = scatter!(unselected_df[:, :nw], unselected_df[:, :tw], color=:lightgrey)
 		lines!(x, ms6_0s[:a, :mean] .+ ms6_0s[:aS, :mean] .* x)
 	
 		Legend(f[1, 2], [sel, uns], ["Selected", "Unselected"])
@@ -130,6 +129,9 @@ let
 		f
 	end
 end
+
+# ╔═╡ a1f4602b-ec6d-4800-ac59-7ed6dbf0115a
+
 
 # ╔═╡ d1e551e0-075f-464b-a1ee-20db753e89c3
 if success(rc6_0s)
@@ -143,9 +145,8 @@ if success(rc6_0s)
 	m, l, u = estimparam(res)
 	band!(x_range, l, u; color=(:grey, 0.3))
 
-	sel = scatter!(selected_df[:, :nw], selected_df[:, :tw], color=:blue, lab="selected")
-	uns = scatter!(unselected_df[:, :nw], unselected_df[:, :tw], color=:lightgrey, 
-		lab="unselected")
+	sel = scatter!(selected_df[:, :nw], selected_df[:, :tw], color=:blue)
+	uns = scatter!(unselected_df[:, :nw], unselected_df[:, :tw], color=:lightgrey)
 	lines!(x_range, ms6_0s[:a, :mean] .+ ms6_0s[:aS, :mean] .* x_range)
 	f
 end
@@ -479,6 +480,7 @@ end
 # ╠═0c2f165e-a03d-4533-907b-c0a456ac6351
 # ╠═c9f5c0d4-7381-413d-ac3b-d53fcd718204
 # ╠═9663a596-fa19-4b32-8186-acffcd722695
+# ╠═a1f4602b-ec6d-4800-ac59-7ed6dbf0115a
 # ╠═d1e551e0-075f-464b-a1ee-20db753e89c3
 # ╟─32defe65-4d99-48b9-be5f-8ef5f6c5ba67
 # ╠═620f642e-cf8d-4e14-8a8a-c8174e27ad09
