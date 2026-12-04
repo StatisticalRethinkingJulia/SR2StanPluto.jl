@@ -87,7 +87,7 @@ begin
 		if species == :afarensis
 			yadj = -38
 		end
-		annotations!(String(df[ind, :species]); position=(df[ind, :mass] - 0.9, df[ind, :brain] + yadj))
+		text!(String(df[ind, :species]); position=(df[ind, :mass] - 0.9, df[ind, :brain] + yadj))
 	end
 	f
 end

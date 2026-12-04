@@ -194,8 +194,8 @@ let
 	        lines!(x, quap4_3as_df.alpha[i] .+ quap4_3as_df.beta[i] .* (x .- xbar), color=:grey)
 	    end
 	    hlines!([0.0, 272.0]; color=:darkred)
-	    annotations!("Embryo", position=(30.0, 1), color=:darkblue)
-	    annotations!("World's largest person (272 cm)", position=(30.0, 273.0), color=:darkblue)
+	    text!("Embryo", position=(30.0, 1), color=:darkblue)
+	    text!("World's largest person (272 cm)", position=(30.0, 273.0), color=:darkblue)
 		
 	    ax = Axis(f[1, 2]; ylabel="height [cm]", xlabel="weight [kg]", title="beta ~ LogNormal(0, 1)")
 		ylims!(ax, -100, 400)
@@ -203,8 +203,8 @@ let
 	        lines!(x, quap4_3bs_df.alpha[i] .+ quap4_3bs_df.beta[i] .* (x .- xbar), color=:grey)
 	    end
 	    hlines!([0.0, 272.0]; color=:darkred)
-	    annotations!("Embryo", position=(30.0, 1), color=:darkblue)
-	    annotations!("World's largest person (272 cm)", position=(30.0, 273.0), color=:darkblue)
+	    text!("Embryo", position=(30.0, 1), color=:darkblue)
+	    text!("World's largest person (272 cm)", position=(30.0, 273.0), color=:darkblue)
 	
 	    f
 	end
@@ -243,8 +243,8 @@ let
 	        lines!(x, quap4_3bs_df.alpha[i] .+ quap4_3bs_df.beta[i] .* (x .- xbar), color=:grey)
 	    end
 	    hlines!([0.0, 272.0], color=:darkred)
-	    annotations!("Embryo", position=(30.0, 1), color=:darkblue)
-	    annotations!("World's largest person (272 cm)", position=(30.0, 273.0), color=:darkblue)
+	    text!("Embryo", position=(30.0, 1), color=:darkblue)
+	    text!("World's largest person (272 cm)", position=(30.0, 273.0), color=:darkblue)
 	
 		ax = Axis(f[1, 2]; ylabel="height [cm]", xlabel="weight [kg]", title="log_beta ~ Normal(0, 10)")
 	    ylims!(ax, -100, 400)
@@ -252,8 +252,8 @@ let
 	        lines!(x, quap4_3cs_df.alpha[i] .+ quap4_3cs_df.log_beta[i] .* (x .- xbar), color=:grey)
 	    end
 	    hlines!([0.0, 272.0], color=:darkred)
-	    annotations!("Embryo", position=(30.0, 1.0), color=:darkblue)
-	    annotations!("World's largest person (272 cm)", position=(30.0, 273.0), color=:darkblue)
+	    text!("Embryo", position=(30.0, 1.0), color=:darkblue)
+	    text!("World's largest person (272 cm)", position=(30.0, 273.0), color=:darkblue)
 		
 	    f
 	end

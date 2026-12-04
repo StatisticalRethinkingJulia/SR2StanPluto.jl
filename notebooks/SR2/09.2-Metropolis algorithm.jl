@@ -56,9 +56,9 @@ let
         m = rand(MvNormal(zeros(n), Diagonal(ones(n))), Int(1e3))
         rd = rad_dist.([m[:, i] for i in 1:1000])
         density!(rad_dist.(rd), color=colors[ind])
-        annotations!("$n", position = (positions[ind], heights[ind]), fontsize=15)
+        text!("$n", position = (positions[ind], heights[ind]), fontsize=15)
     end
-    annotations!("Dimensions: [1, 10, 100, 1000]", position = (3, 0.8), fontsize=15)
+    text!("Dimensions: [1, 10, 100, 1000]", position = (3, 0.8), fontsize=15)
     f
 end
 

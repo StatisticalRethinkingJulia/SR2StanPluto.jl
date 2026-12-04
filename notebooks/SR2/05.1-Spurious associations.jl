@@ -125,7 +125,7 @@ let
 	for state in ["AR", "AL", "GA", "SC", "ME", "NJ"]
 		for row in eachrow(waffles[waffles.Loc .== state, : ])
 			xpos = row.WaffleHouses/row.Population
-			annotations!(row.Loc; position=(row.Whpm + 0.4, row.Divorce))
+			text!(row.Loc; position=(row.Whpm + 0.4, row.Divorce))
 		end
 	end
 	f
@@ -680,7 +680,7 @@ let
 	scatter!(res_df.A, res_df.M; marker=:circle)
 	for state in ["ID", "ND", "ME", "HI", "WY", "DC"]
 		for row in eachrow(res_df[res_df.L .== state, : ])
-			annotations!(row.L; position=(row.A + 0.05, row.M - 0.5))
+			text!(row.L; position=(row.A + 0.05, row.M - 0.5))
 		end
 	end
 
@@ -689,7 +689,7 @@ let
 	scatter!(res_df.AM_res, res_df.D)
 	for state in ["ID", "ND", "ME", "HI", "WY", "DC"]
 		for row in eachrow(res_df[res_df.L .== state, : ])
-			annotations!(row.L; position=(row.AM_res + 0.05, row.D - 0.1))
+			text!(row.L; position=(row.AM_res + 0.05, row.D - 0.1))
 		end
 	end
 	x_range = -2:0.1:2
@@ -714,7 +714,7 @@ let
 	scatter!(res_df.M, res_df.A; marker=:circle)
 	for state in ["ID", "ND", "ME", "HI", "WY", "DC"]
 		for row in eachrow(res_df[res_df.L .== state, : ])
-			annotations!(row.L; position=(row.M + 0.05, row.A - 0.5))
+			text!(row.L; position=(row.M + 0.05, row.A - 0.5))
 		end
 	end
 	ax = Axis(f[2, 2]; xlabel="Marriage rate residuals", ylabel="Divorce rate (std)",
@@ -722,7 +722,7 @@ let
 	scatter!(res_df.MA_res, res_df.D)
 	for state in ["ID", "ND", "ME", "HI", "WY", "DC"]
 		for row in eachrow(res_df[res_df.L .== state, : ])
-			annotations!(row.L; position=(row.MA_res + 0.05, row.D - 0.5))
+			text!(row.L; position=(row.MA_res + 0.05, row.D - 0.5))
 		end
 	end
 	x_range = -2:0.1:3
@@ -760,7 +760,7 @@ let
 	scatter!(div_df.D, div_df.m)
 	for state in ["ID", "ND", "ME", "HI", "UT", "WY", "DC"]
 		for row in eachrow(div_df[div_df.L .== state, : ])
-			annotations!(row.L; position=(row.D + 0.03, row.m - 0.1))
+			text!(row.L; position=(row.D + 0.03, row.m - 0.1))
 		end
 	end
 	for row in eachrow(div_df)

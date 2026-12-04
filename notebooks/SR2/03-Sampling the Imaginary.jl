@@ -281,15 +281,15 @@ let
 	vlines!(median(samples2))
 	x = 0:0.01:1
 	lines!(k.x, k.density; linewidth=4)
-	annotations!("mean"; position=(0.788, 0.5), rotation = pi/2)
-	annotations!("median"; position=(0.88, 0.5), rotation = pi/2)
+	text!("mean"; position=(0.788, 0.5), rotation = pi/2)
+	text!("median"; position=(0.88, 0.5), rotation = pi/2)
 	
 	ax = Axis(f[1, 2]; title="Loss function")
 	lines!(p_grid2, loss; linewidth=4)
 	vlines!(mean(samples2))
 	vlines!(median(samples2))
-	annotations!("mean"; position=(0.788, 0.5), rotation = pi/2)
-	annotations!("median"; position=(0.88, 0.5), rotation = pi/2)
+	text!("mean"; position=(0.788, 0.5), rotation = pi/2)
+	text!("median"; position=(0.88, 0.5), rotation = pi/2)
 	f
 end
 
