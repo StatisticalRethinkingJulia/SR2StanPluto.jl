@@ -7,14 +7,14 @@ using InteractiveUtils
 # ╔═╡ 28f7bd2f-3208-4c61-ad19-63b11dd56d30
 using Pkg
 
+# ╔═╡ 70d5fba2-aec1-444e-a913-39947747a355
+Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+
 # ╔═╡ 2846bc48-7972-49bc-8233-80c7ea3326e6
 begin
 	using DataFrames
     using RegressionAndOtherStories: reset_selected_notebooks_in_notebooks_df!
 end
-
-# ╔═╡ 70d5fba2-aec1-444e-a913-39947747a355
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ 970efecf-9ae7-4771-bff0-089202b1ff1e
 html"""

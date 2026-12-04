@@ -8,7 +8,7 @@ using InteractiveUtils
 using Pkg
 
 # ╔═╡ afab9c0a-401d-465a-9cd8-55330a4a6ce4
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ 772eeae8-c5f8-11ee-2f4c-390f6136f2d1
 begin

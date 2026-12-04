@@ -7,6 +7,9 @@ using InteractiveUtils
 # ╔═╡ 46ef488a-43ac-4b50-9093-d4e93dd38432
 using Pkg
 
+# ╔═╡ 081be249-4e6c-4d94-b2e8-044d0c7ddcae
+Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+
 # ╔═╡ 58ece6dd-a20f-4624-898a-40cae4b471e4
 begin
 	# General packages for this script
@@ -41,9 +44,6 @@ html"""
 	}
 </style>
 """
-
-# ╔═╡ 081be249-4e6c-4d94-b2e8-044d0c7ddcae
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ 261cca70-a6dd-4bed-b2f2-8667534d0ceb
 let
