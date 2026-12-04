@@ -6,10 +6,9 @@ using InteractiveUtils
 
 # ╔═╡ 09de4126-8123-4d29-9010-8f07ebae735a
 using Pkg
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ 36f365f3-2c43-4ca4-9972-1238e55966c6
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ a9d9fd82-5466-42e8-bb5a-204a2e706462
 begin
