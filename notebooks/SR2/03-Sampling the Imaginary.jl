@@ -1,5 +1,5 @@
 ### A Pluto.jl notebook ###
-# v0.19.38
+# v1.1.0
 
 using Markdown
 using InteractiveUtils
@@ -8,7 +8,7 @@ using InteractiveUtils
 using Pkg
 
 # ╔═╡ 2ca8f4be-10d4-44bb-81e8-98c57775acc3
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ 10249d26-e2b5-4ce5-a87d-4a703e9f3b45
 begin
@@ -16,6 +16,7 @@ begin
     using Distributions
     using StatsBase
     using KernelDensity
+	using CSV
 
 	# Graphics related
 	using CairoMakie
@@ -42,6 +43,9 @@ html"""
 	}
 </style>
 """
+
+# ╔═╡ af5ab988-2bf4-4733-b798-1ef6358491ba
+Pkg.instantiate()
 
 # ╔═╡ 3080b453-0a4f-45ef-8e3d-731c44e14b6d
 md"### Julia code snippet 3.1"
@@ -90,7 +94,7 @@ let
 	ax = Axis(f[1, 1]; xlabel="Sample number", ylabel="Proportion water (p)")
 	scatter!(samples1; alpha=0.2, markersize=4)
 	ax = Axis(f[1, 2]; xlabel="Proportion water (p)", ylabel="Density")
-	density!(samples1; color=(:lightblue, 0.3), strokedolor=:blue, strokewidth = 3, strokearound = true)
+	density!(samples1; color=(:lightblue, 0.3), strokecolor=:blue, strokewidth = 3, strokearound = true)
 	f
 end
 
@@ -351,6 +355,7 @@ w = [rand(Binomial(9, p)) for p in samples2]
 # ╠═c604d45b-fe0d-4d5b-94d8-4e2ccd5ed3c6
 # ╠═9017fe5b-537c-434a-8a9a-6f55515e0f43
 # ╠═2ca8f4be-10d4-44bb-81e8-98c57775acc3
+# ╠═af5ab988-2bf4-4733-b798-1ef6358491ba
 # ╠═10249d26-e2b5-4ce5-a87d-4a703e9f3b45
 # ╟─3080b453-0a4f-45ef-8e3d-731c44e14b6d
 # ╠═7148ccef-6649-4208-8107-bc886315c42f

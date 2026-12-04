@@ -1,43 +1,47 @@
 ### A Pluto.jl notebook ###
-# v0.19.40
+# v1.1.0
 
 using Markdown
 using InteractiveUtils
 
 # This Pluto notebook uses @bind for interactivity. When running this notebook outside of Pluto, the following 'mock version' of @bind gives bound variables a default value (instead of an error).
 macro bind(def, element)
-    quote
+    #! format: off
+    return quote
         local iv = try Base.loaded_modules[Base.PkgId(Base.UUID("6e696c72-6542-2067-7265-42206c756150"), "AbstractPlutoDingetjes")].Bonds.initial_value catch; b -> missing; end
         local el = $(esc(element))
         global $(esc(def)) = Core.applicable(Base.get, el) ? Base.get(el) : iv(el)
         el
     end
+    #! format: on
 end
 
-# ╔═╡ 718fb06b-e579-4a7d-8328-c366715dce10
+# ╔═╡ c8c82131-b5f8-4b1e-992f-bfbecd885b99
 using Pkg
 
-# ╔═╡ 899a24c4-1316-471f-b3ba-5ae685f903f3
-Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
-
-# ╔═╡ 8be42366-9118-426b-9407-f5eb17ff80f0
+# ╔═╡ 506a5f88-cc84-46d0-82f6-5e45477b6c75
 begin
-	# General packages
-	using Distributions
-	using LaTeXStrings
+	Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+	Pkg.instantiate()
+end
 
-	# Grphics related
+# ╔═╡ 2c86b8e9-62a9-4657-be3b-ca51b12a0160
+begin
+	# General packages (StatisticalRethinking re-exports Distributions)
+	using StatisticalRethinking
+
+	# Graphics related
 	using PlutoUI
 	using CairoMakie
-	
+
 	# Specific for SR2StanPluto
 	using StanSample
 	using StanQuap
 	using StanPathfinder
-	
-	# Projects
+
+	# Provides model_summary and default_figure_resolution
 	using RegressionAndOtherStories
-end
+end;
 
 # ╔═╡ f700b150-8382-44af-893e-1cbd7d97610d
 md" ## Chapter 2 - Small Worlds and Large World."
@@ -406,9 +410,9 @@ end
 # ╟─f700b150-8382-44af-893e-1cbd7d97610d
 # ╟─18b85845-f1ca-4a19-afb0-6e4282e9228f
 # ╠═bda8c10f-eef0-4f0a-a8ee-219792ac4b34
-# ╠═718fb06b-e579-4a7d-8328-c366715dce10
-# ╠═899a24c4-1316-471f-b3ba-5ae685f903f3
-# ╠═8be42366-9118-426b-9407-f5eb17ff80f0
+# ╠═c8c82131-b5f8-4b1e-992f-bfbecd885b99
+# ╠═506a5f88-cc84-46d0-82f6-5e45477b6c75
+# ╠═2c86b8e9-62a9-4657-be3b-ca51b12a0160
 # ╟─4fdc6ba2-f1fb-4525-87c8-0aa5800fa4b5
 # ╟─20c4e1eb-3420-4ab7-aa4d-0a2f4848d65f
 # ╠═4ef0e151-9fc4-4ab3-81a2-efb29c7a3bb3
