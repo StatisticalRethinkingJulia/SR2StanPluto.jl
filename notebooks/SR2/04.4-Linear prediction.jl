@@ -7,6 +7,9 @@ using InteractiveUtils
 # ╔═╡ 6fbe488b-f265-49a9-89c8-f5d11c45a907
 using Pkg
 
+# ╔═╡ 9dbace63-a018-4d16-96e2-c9a8ce35c14f
+Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
+
 # ╔═╡ ba53534c-c088-4b75-a220-36c09b375978
 begin
 	# Graphics specific
@@ -43,9 +46,6 @@ html"""
 
 # ╔═╡ 2f5c0721-d7ee-4073-a026-2d8febf0f400
 md" ##### Used packages in this notebook."
-
-# ╔═╡ 9dbace63-a018-4d16-96e2-c9a8ce35c14f
-#Pkg.activate(expanduser("~/.julia/dev/SR2StanPluto"))
 
 # ╔═╡ 6e93c98d-55d7-4a30-b9cf-1b411ad7ef3c
 md" #### Julia code snippet 4.37"
