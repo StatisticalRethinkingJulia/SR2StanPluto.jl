@@ -27,7 +27,7 @@ begin
 	using StanSample
 	
 	# Project support libraries
-	using StatisticalRethinking: sr_datadir, create_observation_matrix, lppd, sim_train_test
+	using StatisticalRethinking: sr_datadir, create_observation_matrix, lppd, sim_train_test, logprob as sr_logprob
 	using RegressionAndOtherStories
 end
 
@@ -363,8 +363,6 @@ begin
 	rho = [0.15, -0.4]			# Covariance between x1 and x2
 	L = 50 					    # Number of simulations
 	K = 5 						# Number of slopes
-	dev_is = zeros(L, K)
-	dev_os = zeros(L, K)
 end;
 
 # ╔═╡ 3dfcade5-fdc5-4ff7-af58-6b79a23baebf
@@ -374,47 +372,58 @@ md"
 "
 
 # ╔═╡ b698508e-84b1-4f43-b68e-e09141117cb4
-function logprob2(ndf::DataFrame, mass::Matrix, obs::Vector, sigma::Vector{Float64}, k)
-    b = Matrix(hcat(ndf.b...)')
-    mu = ndf.a .+ b * mass[:, 1:k]
-    logpdf.(Normal.(mu , sigma),  obs')
+# Pointwise log likelihood (draws × observations) for the first k slopes.
+# `x` has one row per observation and at least k columns.
+function logprob2(ndf::DataFrame, x::Matrix, obs::Vector, k)
+    b = Matrix(hcat(ndf.b...)')[:, 1:k]
+    mu = ndf.a .+ b * x[:, 1:k]'
+    logpdf.(Normal.(mu, ndf.sigma), obs')
 end
 
+# ╔═╡ ef9f93c1-6636-4882-bfa9-e3293049adb1
+# Same simulation as `sim_train_test` in StatisticalRethinking, but it also
+# returns the outcomes of the test set: (y_train, x_train, y_test, x_test).
+function sim_train_test_split(; N=20, K=5, rho=[0.15, -0.4])
+    n_dim = max(1 + length(rho), K + 1)
+    Rho = zeros(n_dim, n_dim)
+    for i in 1:n_dim
+        Rho[i, i] = 1.0
+    end
+    for i in eachindex(rho)
+        Rho[i+1, 1] = Rho[1, i+1] = rho[i]
+    end
+    train = Matrix(rand(MvNormal(zeros(n_dim), Rho), N)')
+    test = Matrix(rand(MvNormal(zeros(n_dim), Rho), N)')
+    (train[:, 1], train[:, 2:K+1], test[:, 1], test[:, 2:K+1])
+end
 
 # ╔═╡ d794c3d4-2410-4b4b-a63f-ce23fd18a676
 let
-	res = Vector{NamedTuple}(undef, length(Ns))
+	global res7_9 = Vector{NamedTuple}(undef, length(Ns))
 	for (ind, N) in enumerate(Ns)
+		dev_is = fill(NaN, L, K)
+		dev_os = fill(NaN, L, K)
 		for i in 1:L
-			for j = 1:K
-				println("N = $(Ns[ind]), run = $i, no of b parms = $j")
-				y, x_train, x_test = sim_train_test(;N, K, rho)
-				data = (N = size(x_train, 1), K = size(x_train, 2),
-					y = y, x = x_train,
-					N_new = size(x_test, 1), x_new = x_test)
+			# One simulated dataset per run, scored by models with 1 to K slopes
+			y, x_train, y_test, x_test = sim_train_test_split(; N, K, rho)
+			for j in 1:K
+				data = (N = N, K = j, y = y, x = x_train[:, 1:j])
 				rc7_9s = stan_sample(m7_9s; data)
 				if success(rc7_9s)
-					
-					# use `logprob()`
-					
-					global ndf7_9s = read_samples(m7_9s, :nesteddataframe)
-					println(names(ndf7_9s))
-					i < 3 && println(size(ndf7_9s), size(Matrix(x_train')), size(y), size(ndf7_9s.sigma))
-					lp_train = logprob2(ndf7_9s, Matrix(x_train'), y, ndf7_9s.sigma, j)
-					dev_is[i, j] = -2sum(lppd(lp_train))
-					lp_test = logprob2(ndf7_9s, Matrix(x_test'), y, ndf7_9s.sigma, j)
-					dev_os[i, j] = -2sum(lppd(lp_test))
-
+					ndf = read_samples(m7_9s, :nesteddataframe)
+					dev_is[i, j] = -2sum(lppd(logprob2(ndf, x_train, y, j)))
+					dev_os[i, j] = -2sum(lppd(logprob2(ndf, x_test, y_test, j)))
 				end
 			end
 		end
-		res[ind] = (
+		res7_9[ind] = (
 			mean_dev_is = mean(dev_is, dims=1),
 			std_dev_is = std(dev_is, dims=1),
 			mean_dev_os = mean(dev_os, dims=1),
-			std_dev_os =std(dev_os, dims=1)
+			std_dev_os = std(dev_os, dims=1)
 		)
 	end
+	global ndf7_9s = read_samples(m7_9s, :nesteddataframe)
 end;
 
 # ╔═╡ bafa8585-2c95-4730-ad78-f338113dd624
@@ -424,36 +433,25 @@ ndf7_9s.a
 size(Matrix(hcat(ndf7_9s.b...)))
 
 # ╔═╡ 4795f556-4a04-4d89-b3cb-7cc7ffacd7ef
-begin
-	fig = Vector{Plots.Plot{Plots.GRBackend}}(undef, 2)
+let
+	f = Figure(; size=default_figure_resolution)
+	xs = collect(1:K)
 	for i in 1:2
-		xcoord = collect(1:K) .- 0.05
-		ycoord = res[i].mean_dev_is[1,:]
-		ylims = i == 1 ? (0,100) : (200, 350)
-		fig[i] = scatter(xcoord, ycoord, xlab = "No of b parameters",
-			ylab = "Deviance", ylims = ylims, leg=:bottomleft,
-			lab = "In sample", markersize=2)
-		for j in 1:K
-			plot!([xcoord[j], xcoord[j]],
-				[ycoord[j]-res[i].std_dev_is[j], ycoord[j]+res[i].std_dev_is[j]],
-				lab=false, color=:darkblue)
-		end
-		title!("N = $(Ns[i]), L = $(L)")
-		xcoord = collect(1:K) .+ 0.05
-		ycoord = res[i].mean_dev_os[1,:]
-		scatter!(xcoord, ycoord, lab = "Out of sample", markersize=2)
-		for j in 1:K
-			plot!([xcoord[j], xcoord[j]],
-				[ycoord[j]-res[i].std_dev_os[j], ycoord[j]+res[i].std_dev_os[j]],
-				lab=false, color=:red)
-		end
-		title!("N = $(Ns[i]), L = $(L)")
+		ax = Axis(f[1, i]; title="N = $(Ns[i]), L = $(L)",
+			xlabel="No of b parameters", ylabel="Deviance")
+		m, s = res7_9[i].mean_dev_is[1, :], res7_9[i].std_dev_is[1, :]
+		scatter!(ax, xs .- 0.05, m; color=:darkblue, label="In sample")
+		rangebars!(ax, xs .- 0.05, m .- s, m .+ s; color=:darkblue)
+		m, s = res7_9[i].mean_dev_os[1, :], res7_9[i].std_dev_os[1, :]
+		scatter!(ax, xs .+ 0.05, m; color=:red, label="Out of sample")
+		rangebars!(ax, xs .+ 0.05, m .- s, m .+ s; color=:red)
+		axislegend(ax; position=:lt)
 	end
-	plot(fig..., layout=(1,2))
+	f
 end
 
 # ╔═╡ 97e955e4-b1d2-4f0d-a626-415d7f789088
-res
+res7_9
 
 # ╔═╡ 2a252f12-0c11-4ec7-b810-05ba95729221
 md"
@@ -464,19 +462,17 @@ md"
 # ╔═╡ 877bc3c2-4ac9-4c73-9895-0d8d5a628ed9
 begin
 	devs = Vector{Float64}(undef, 2)
-	y, x_train, x_test = sim_train_test(;N=20, K=5, rho)
-	data = (N = size(x_train, 1), K = size(x_train, 2),
-		y = y, x = x_train,
-		N_new = size(x_test, 1), x_new = x_test)
+	y, x_train, y_test, x_test = sim_train_test_split(; N=20, K=5, rho)
+	data = (N = size(x_train, 1), K = size(x_train, 2), y = y, x = x_train)
 	rc7_9s = stan_sample(m7_9s; data)
 	if success(rc7_9s)
 
-		# use `logprob()`
+		# use StatisticalRethinking `logprob()`
 
 		post7_9s_df = read_samples(m7_9s, :dataframe)
-		lp_train = logprob(post7_9s_df, x_train, y, 2)
+		lp_train = sr_logprob(post7_9s_df, x_train, y, data.K)
 		devs[1] = -2sum(lppd(lp_train))
-		lp_test = logprob(post7_9s_df, x_test, y, 2)
+		lp_test = sr_logprob(post7_9s_df, x_test, y_test, data.K)
 		devs[2] = -2sum(lppd(lp_test))
 	end
 end;
@@ -575,6 +571,7 @@ end
 # ╟─3dfcade5-fdc5-4ff7-af58-6b79a23baebf
 # ╠═d794c3d4-2410-4b4b-a63f-ce23fd18a676
 # ╠═b698508e-84b1-4f43-b68e-e09141117cb4
+# ╠═ef9f93c1-6636-4882-bfa9-e3293049adb1
 # ╠═bafa8585-2c95-4730-ad78-f338113dd624
 # ╠═2a46db3b-52f7-4c2d-bb53-f1e824b17184
 # ╠═4795f556-4a04-4d89-b3cb-7cc7ffacd7ef
