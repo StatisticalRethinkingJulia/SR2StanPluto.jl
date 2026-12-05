@@ -33,7 +33,6 @@ NamedArrays = "86f7a689-2022-50b4-a561-43c23ac3c673"
 NamedTupleTools = "d9ec5142-1e00-5aa0-9d6a-321866360f50"
 Optim = "429524aa-4258-5aef-a3af-852621145aeb"
 Parameters = "d96e819e-fc66-5662-9728-84c9c7592b0a"
-#ParetoSmooth = "a68b5a21-f429-434e-8bfa-46b447300aac"
 ParetoSmoothedImportanceSampling = "98f080ec-61e2-11eb-1c7b-31ea1097256f"
 PlutoUI = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
 PrettyTables = "08abe8d2-0d0c-5749-adfa-8a2ac140af0d"
@@ -48,14 +47,6 @@ StatisticalRethinking = "2d09df54-9d0f-5258-8220-54c2a3d4fbee"
 StatsBase = "2913bbd2-ae8a-5f71-8c99-4fb6c76f3a91"
 StatsFuns = "4c63d2b9-4356-54db-8cca-17b64c39e42c"
 
-[sources]
-ParetoSmoothedImportanceSampling = {path = "/Users/rob/.julia/dev/ParetoSmoothedImportanceSampling"}
-StanIO = {path = "/Users/rob/.julia/dev/StanIO"}
-StanOptimize = {path = "/Users/rob/.julia/dev/StanOptimize"}
-RegressionAndOtherStories = {path = "/Users/rob/.julia/dev/RegressionAndOtherStories"}
-StanPathfinder = {path = "/Users/rob/.julia/dev/StanPathfinder"}
-StanSample = {path = "/Users/rob/.julia/dev/StanSample"}
-StatisticalRethinking = {path = "/Users/rob/.julia/dev/StatisticalRethinking"}
 
 [compat]
 julia = "1"

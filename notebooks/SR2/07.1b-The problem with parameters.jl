@@ -110,26 +110,12 @@ generated quantities{
 # ╔═╡ 17889d4d-04f9-4b3f-8d93-8524e1bb15f7
 md" ##### Quick check if results from StanQuap's MAP estimates are in line with R"
 
-# ╔═╡ a341bdac-d982-4526-b54c-06c44a671688
-# `stan_quap` builds its quadratic approximation from every output column.
-# The generated quantities (`mu`) are exact functions of the parameters, which
-# makes that covariance matrix singular. Fit the approximation on the model
-# without its generated quantities, then sample the full model to get `mu`.
-function quap_with_gq(name, model; data, init)
-    params_only = replace(model, r"generated quantities\s*\{.*\}\s*$"s => "")
-    q, _, o = stan_quap(name * "_quap", params_only; data, init)
-    sm = SampleModel(name, model)
-    rc = stan_sample(sm; data, init)
-    success(rc) || error("Sampling model $name failed")
-    (q, sm, o)
-end
-
 # ╔═╡ bdf0c993-5eee-480d-928b-40212180a6d0
 let
 	N = size(df, 1)
 	data = (N = N, brain_std = df.brain_s, mass_std = df.mass_s)
 	init = (a = 0.0, b = zeros(1), sigma = 2)
-	global q7_1c, m7_1c, o7_1c = quap_with_gq("m7.1s", stan7_1; data, init)
+	global q7_1c, m7_1c, o7_1c = stan_quap("m7.1s", stan7_1; data, init)
 	mean.([o7_1c.optim[v] for v in Symbol.(["a", "b.1", "log_sigma"])])
 end
 
@@ -183,7 +169,7 @@ let
 	N = size(df, 1)
 	data = (N = N, brain_std = df.brain_s, mass_std = df.mass_s)
 	init = (a = 0.0, b = zeros(2), sigma = 2)
-	global q7_2c, m7_2c, o7_2c = quap_with_gq("m7.2s", stan7_2; data, init)
+	global q7_2c, m7_2c, o7_2c = stan_quap("m7.2s", stan7_2; data, init)
 	mean.([o7_2c.optim[v] for v in Symbol.(["a", "b.1", "b.2", "log_sigma"])])
 end
 
@@ -339,7 +325,7 @@ let
 		init = (a = 0.0, bA = ones(k), sigma = 2)
 		mu_range = LinRange(minimum(df.mass_s), maximum(df.mass_s), 100)
 
-		q7, m7, o7 = quap_with_gq("m", models[k]; data, init)
+		q7, m7, o7 = stan_quap("m", models[k]; data, init)
 		ndf1 = read_samples(m7, :nesteddataframe)
 		dft = DataFrame(m=df.mass_s, b = mean(ndf1.mu), u=mean(ndf1.mu) .+ std(ndf1.mu), 
 			l=mean(ndf1.mu) .- std(ndf1.mu))
@@ -366,7 +352,7 @@ let
 	N = size(df, 1)
 	data = (N = N, brain_std = df.brain_s, mass_std = df.mass_s)
 	init = (a = 0.0, bA = ones(k), sigma = 2)
-	q7, m7, o7 = quap_with_gq("m", models[k]; data, init)
+	q7, m7, o7 = stan_quap("m", models[k]; data, init)
 	global mu_range3 = LinRange(minimum(df.mass_s), maximum(df.mass_s), 5)
 	global mu_rv3 = [mu_range3 .^ i for i in 1:k]
 	global mu_rvc3 = combinedims(mu_rv3)
@@ -547,7 +533,6 @@ end
 # ╠═f594c32d-d56a-4e90-8433-b2ae5a853843
 # ╠═4ca22108-83f5-4edc-815d-101c78639824
 # ╟─17889d4d-04f9-4b3f-8d93-8524e1bb15f7
-# ╠═a341bdac-d982-4526-b54c-06c44a671688
 # ╠═bdf0c993-5eee-480d-928b-40212180a6d0
 # ╠═9e9cdf8b-51ee-4544-854e-a74c7a4cd6bf
 # ╠═a287a5dd-dc99-4877-9e24-47ae28138670
