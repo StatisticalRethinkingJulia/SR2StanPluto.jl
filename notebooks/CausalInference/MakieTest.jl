@@ -89,11 +89,11 @@ let
 	hidexdecorations!(ax, grid = false)
 	hideydecorations!(ax, grid = false)
 	hidespines!(ax)
-	annotations!("Index"; position=(1, ylim + 1))
-	annotations!("Variable"; position=(3, ylim + 1))
+	text!("Index"; position=(1, ylim + 1))
+	text!("Variable"; position=(3, ylim + 1))
 	for i in (ylim):-1:1
-		annotations!("$i"; position=(1, (ylim+i)/2))
-		annotations!("$(vars[i])"; position=(3, (ylim+i)/2))
+		text!("$i"; position=(1, (ylim+i)/2))
+		text!("$(vars[i])"; position=(3, (ylim+i)/2))
 	end	
 	f
 end
