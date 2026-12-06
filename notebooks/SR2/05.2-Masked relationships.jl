@@ -21,7 +21,6 @@ begin
 
 	# Graphs related
 	using GraphViz
-	using MetaGraphs
 
 	# Causal inference support
 	using CausalInference
